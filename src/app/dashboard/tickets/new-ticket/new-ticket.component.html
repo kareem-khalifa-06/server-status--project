@@ -1,0 +1,21 @@
+
+<form  (ngSubmit)="onSubmit(titleInput,request)" #form>
+
+     <app-cotrol  label="Title">
+        <input type="text" name="title" id="title" #titleInput #input/>
+    </app-cotrol>
+    <app-cotrol label="Request">
+        <textarea type="text" name="request" id="request" #request #input></textarea>
+    </app-cotrol>
+    <p>
+  <button appButton >
+    <span class="text">
+       Submit
+    </span>
+    <span ngProjectAs="icon">
+        &#8594;
+    </span>
+  </button>
+    </p>
+</form>
+    
