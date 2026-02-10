@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, DestroyRef, effect, inject, OnDestroy, OnInit, signal } from '@angular/core';
 
 @Component({
   selector: 'app-server-status',
@@ -13,13 +13,18 @@ import { Component, DestroyRef, inject, OnDestroy, OnInit } from '@angular/core'
 export class ServerStatusComponent implements OnInit{
   private interval?:ReturnType<typeof setInterval>
   private destroyRef=inject(DestroyRef);
-  constructor(){}
+  constructor(){
+    //subscribes on signals and runs whenerver it's value changes
+    effect(()=>{
+      console.log(this.currentStatus());
+    });
+  }
   ngOnInit(): void {
   const interval=setInterval(()=>{
        const rnd=Math.random();
-       if(rnd<0.5) this.currentStatus='online' 
-       if(rnd<0.9) this.currentStatus='offline' 
-       else this.currentStatus='unkown' 
+       if(rnd<0.5) this.currentStatus.set('online'); 
+       if(rnd<0.9) this.currentStatus.set('offline'); 
+       else this.currentStatus.set('unkown');
   },5000)
   this.destroyRef.onDestroy(()=>{
     clearInterval(interval);
@@ -29,8 +34,9 @@ export class ServerStatusComponent implements OnInit{
   //   clearTimeout(this.interval);
   // }
   ngAfterViewInit(){
-    console.log('Khadija');
+  
   }
-  currentStatus:string = 'online';
+
+  currentStatus =signal<string>('online') ;
 
 }

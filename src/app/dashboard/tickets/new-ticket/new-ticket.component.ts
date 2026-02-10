@@ -18,7 +18,7 @@ ngOnInit(): void {
   console.log(this.form?.nativeElement);
 }
 ngAfterViewInit(): void {
-  // Angular is able to select viewed children
+  // Angular is able to access viewed children
   console.log('after view init');
   console.log(this.form?.nativeElement);
 }
